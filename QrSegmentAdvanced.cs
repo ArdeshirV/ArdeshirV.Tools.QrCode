@@ -53,7 +53,7 @@ namespace ArdeshirV.Tools.QrCode
         /// of the specified error correction level, minimum and maximum version number.
         /// <para>
         /// This function potentially uses all four text encoding modes: numeric, alphanumeric, byte (UTF-8),
-        /// and Kanji. It is a more sophisticated but slower replacement for <see cref="MakeSegments"/>.
+        /// and Kanji. It is a more sophisticated but slower replacement for <see cref="QrSegment.MakeSegments"/>.
         /// </para>
         /// <para>
         /// The text to be encoded can contain the full set of Unicode characters (code points).

@@ -63,7 +63,7 @@ namespace ArdeshirV.Tools.QrCode
     ///   <li>High level: Take the payload data and call <see cref="EncodeText(string, Ecc)"/>
     ///       or <see cref="EncodeBinary(byte[], Ecc)"/>.</li>
     ///   <li>Mid level: Custom-make a list of <see cref="QrSegment"/> instances and call
-    ///       <see cref="EncodeSegments"/></li>
+    ///       <see cref="EncodeSegments(List&lt;QrSegment&gt;, Ecc)"/></li>
     ///   <li>Low level: Custom-make an array of data codeword bytes (including segment headers and
     ///       final padding, excluding error correction codewords), supply the appropriate version number,
     ///       and call the <see cref="QrCode(int, Ecc, byte[], int)"/>.</li>
@@ -129,10 +129,6 @@ namespace ArdeshirV.Tools.QrCode
         /// <summary>
         /// Creates a QR code representing the specified segments with the specified encoding parameters.
         /// <para>
-        /// The QR code mask is usually automatically chosen. It can be explicitly set with the <paramref name="mask"/>
-        /// parameter by using a value between 0 to 7 (inclusive). -1 is for automatic mode (which may be slow).
-        /// </para>
-        /// <para>
         /// This function allows the user to create a custom sequence of segments that switches
         /// between modes (such as alphanumeric and byte) to encode text in less space and gives full control over all
         /// encoding paramters.
@@ -160,10 +156,6 @@ namespace ArdeshirV.Tools.QrCode
         /// <para>
         /// The smallest possible QR code version (size) is used. The range of versions can be
         /// restricted by the <paramref name="minVersion"/> parameter.
-        /// </para>
-        /// <para>
-        /// The QR code mask is usually automatically chosen. It can be explicitly set with the <paramref name="mask"/>
-        /// parameter by using a value between 0 to 7 (inclusive). -1 is for automatic mode (which may be slow).
         /// </para>
         /// <para>
         /// This function allows the user to create a custom sequence of segments that switches
@@ -194,10 +186,6 @@ namespace ArdeshirV.Tools.QrCode
         /// <para>
         /// The smallest possible QR code version (size) is used. The range of versions can be
         /// restricted by the <paramref name="minVersion"/> and <paramref name="maxVersion"/> parameters.
-        /// </para>
-        /// <para>
-        /// The QR code mask is usually automatically chosen. It can be explicitly set with the <paramref name="mask"/>
-        /// parameter by using a value between 0 to 7 (inclusive). -1 is for automatic mode (which may be slow).
         /// </para>
         /// <para>
         /// This function allows the user to create a custom sequence of segments that switches
@@ -449,7 +437,7 @@ namespace ArdeshirV.Tools.QrCode
         /// </summary>
         /// <remarks>
         /// This is a low-level API that most users should not use directly. A mid-level
-        /// API is the <see cref="EncodeSegments"/> function.
+        /// API is the <see cref="EncodeSegments(List&lt;QrSegment&gt;, Ecc)"/> function.
         /// </remarks>
         /// <param name="version">The version (size) to use (between 1 to 40).</param>
         /// <param name="ecl">The error correction level to use.</param>
@@ -493,7 +481,7 @@ namespace ArdeshirV.Tools.QrCode
         /// </summary>
         /// <remarks>
         /// This is a low-level API that most users should not use directly. A mid-level
-        /// API is the <see cref="EncodeSegments"/> function.
+        /// API is the <see cref="EncodeSegments(List&lt;QrSegment&gt;, Ecc)"/> function.
         /// </remarks>
         /// <param name="version">The version (size) to use (between 1 to 40).</param>
         /// <param name="ecl">The error correction level to use.</param>

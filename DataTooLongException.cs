@@ -42,7 +42,7 @@ namespace ArdeshirV.Tools.QrCode
     ///   <li>Decrease the error correction level (if it was greater than <see cref="QrCode.Ecc.Low"/>)</li>
     ///   <li>Increase the <c>maxVersion</c> argument (if it was less than <see cref="QrCode.MaxVersion"/>).
     ///       This advice applies to the advanced factory functions
-    ///       <see cref="QrCode.EncodeSegments"/> and
+    ///       <see cref="QrCode.EncodeSegments(List&lt;QrSegment&gt;, QrCode.Ecc)"/> and
     ///       <see cref="QrSegmentAdvanced.MakeSegmentsOptimally(string, QrCode.Ecc, int, int)"/> only.
     ///       Other factory functions automatically try all versions up to <see cref="QrCode.MaxVersion"/>.</li>
     ///   <li>Split the text into several segments and encode them using different encoding modes
