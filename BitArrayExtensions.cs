@@ -56,14 +56,19 @@ namespace ArdeshirV.Tools.QrCode
         /// <exception cref="ArgumentOutOfRangeException">Value or number of bits is out of range.</exception>
         public static BitArray AppendBits(BitArray bitArray, uint val, int len)
         {
-            if (len < 0 || len > 31 || val >> len != 0)
+            if (len < 0 || len > 31)
             {
                 throw new ArgumentOutOfRangeException(nameof(len), "'len' out of range");
             }
 
-            if (len < 0 || len > 31 || val >> len != 0)
+            if (len < 32 && (val >> len) != 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(val), "'val' out of range");
+            }
+
+            if (len == 0)
+            {
+                return bitArray;
             }
 
             int bitLength = bitArray.Length;
